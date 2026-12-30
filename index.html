@@ -1,32 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lydia & Omer — 17 Juillet 2027</title>
+
+  <!-- Polices Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  
+  <!-- Lien vers le fichier CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main>
 
-        <p>vous êtes cordialement invité(e)</p>
+  <!-- En-tête -->
+  <header class="header">
+    <a href="#" class="logo">Lydia & Omer</a>
+    <nav class="menu">
+      <a href="#programme">Programme</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#voeux">Livre d'or</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
 
-        <h1>Lydia & Omer</h1>
+  <!-- Contenu principal -->
+  <main>
 
-        <p>17 Juillet 2027</p>
+    <!-- Accueil / Hero -->
+    <section class="hero">
+      <p class="date">17 Juillet 2027</p>
+      <h1 class="titre-principal">Bienvenue à notre mariage</h1>
+      <p class="sous-titre">Partagez avec nous ce moment unique et vos plus belles photos.</p>
 
-        <div>
+      <!-- Bouton principal -->
+      <a href="#galerie" class="btn btn-or">Voir la galerie</a>
 
-            <div>
-                <p>Avec amour</p>
-                <h2>Lydia & Omer</h2>
-                <p>17 Juillet 2027</p>
-            </div>
+      <!-- Bouton photo (visible surtout sur mobile) -->
+      <label class="btn btn-bleu btn-photo-mobile">
+        📸 Envoyer une photo
+        <input type="file" accept="image/*" capture="environment" id="input-photo-mobile" hidden>
+      </label>
 
+      <!-- Compte à rebours -->
+      <div class="compteur">
+        <div class="boite-temps"><span id="jours">00</span><small>Jours</small></div>
+        <div class="boite-temps"><span id="heures">00</span><small>Heures</small></div>
+        <div class="boite-temps"><span id="minutes">00</span><small>Minutes</small></div>
+        <div class="boite-temps"><span id="secondes">00</span><small>Secondes</small></div>
+      </div>
+    </section>
+
+    <!-- Section Programme -->
+    <section id="programme" class="section">
+      <h2 class="titre-section">Programme</h2>
+      <div class="grille-3">
+        <div class="carte">
+          <div class="icone">⛪</div>
+          <h3>15h — Cérémonie</h3>
+          <p>Paroisse Notre Dame de l'Assomption<br>Eaubonne 95600</p>
+          <a href="https://maps.google.com/?q=Paroisse+Notre+Dame+de+l+Assomption+Eaubonne+95600" target="_blank" class="lien">Voir le lieu</a>
         </div>
-        
-        <p> Cliquez sur l'enveloppe pour l'ouvrir !</p>
+        <div class="carte">
+          <div class="icone">🥂</div>
+          <h3>17h — Vin d'honneur</h3>
+          <p>Moments conviviaux & photos<br>Eaubonne 95600</p>
+          <a href="https://maps.google.com/?q=Eaubonne+95600" target="_blank" class="lien">Voir le lieu</a>
+        </div>
+        <div class="carte">
+          <div class="icone">💃</div>
+          <h3>21h — Soirée</h3>
+          <p>Espace Alliance<br>Le Blanc-Mesnil</p>
+          <a href="https://maps.google.com/?q=Espace+Alliance+Le+Blanc-Mesnil" target="_blank" class="lien">Voir le lieu</a>
+        </div>
+      </div>
+    </section>
 
-        <button>Ouvrir mon invitation</button>
-    </main>
+    <!-- Section Galerie -->
+    <section id="galerie" class="section">
+      <h2 class="titre-section">Galerie Photos</h2>
+      <div class="centre">
+        <label class="btn btn-bleu">
+          ➕ Ajouter une photo
+          <input type="file" accept="image/*" id="input-photo" hidden>
+        </label>
+      </div>
+      <div class="grille-galerie" id="liste-photos">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Mariage">
+          <p>Lydia & Omer</p>
+        </div>
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Cérémonie">
+          <p>Moments magiques</p>
+        </div>
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" alt="Alliances">
+          <p>Amour éternel</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Livre d'or & RSVP -->
+    <section id="voeux" class="section">
+      <div class="grille-2">
+        <!-- Livre d'or -->
+        <div class="carte">
+          <h2 class="titre-carte">Livre d'or</h2>
+          <form id="form-voeu" class="formulaire">
+            <input type="text" id="nom-voeu" placeholder="Votre nom" required>
+            <textarea id="message-voeu" rows="3" placeholder="Votre message..." required></textarea>
+            <button type="submit" class="btn btn-or">Publier</button>
+          </form>
+          <div id="liste-voeux" class="liste-voeux">
+            <div class="voeu">
+              <strong>Marie & Paul</strong>
+              <p>Félicitations à vous deux !</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RSVP -->
+        <div class="carte" id="rsvp">
+          <h2 class="titre-carte">Confirmer présence</h2>
+          <form id="form-rsvp" class="formulaire">
+            <input type="text" id="nom-rsvp" placeholder="Nom complet" required>
+            <select id="nombre-rsvp" required>
+              <option value="">Nombre de personnes</option>
+              <option value="1">1 personne</option>
+              <option value="2">2 personnes</option>
+              <option value="3+">3 personnes ou plus</option>
+            </select>
+            <button type="submit" class="btn btn-bleu">Confirmer</button>
+          </form>
+          <p id="confirmation-rsvp" class="message-succes"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <p class="logo">Lydia & Omer</p>
+    <p>Merci de faire partie de notre histoire • 17 Juillet 2027</p>
+  </footer>
+
+  <!-- Barre de navigation fixe en bas (mobile uniquement) -->
+  <nav class="menu-mobile">
+    <a href="#">Accueil</a>
+    <a href="#programme">Programme</a>
+    <a href="#galerie">Photos</a>
+    <a href="#voeux">Vœux</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Fenêtre plein écran pour agrandir une photo -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="Photo agrandie">
+  </div>
+
+  <!-- Lien vers le fichier JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
